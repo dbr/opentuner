@@ -24,7 +24,7 @@ argparser.add_argument('--display-frequency', default=10, type=int,
                        help="how often for DisplayPlugin to print")
 
 
-class SearchPlugin(object):
+class SearchPlugin:
     @property
     def priority(self):
         """control order the plugin hooks gets run in, lower runs first"""
@@ -66,7 +66,7 @@ class SearchPlugin(object):
         pass
 
 
-class DisplayPlugin(with_metaclass(abc.ABCMeta, SearchPlugin)):
+class DisplayPlugin(abc.ABC, SearchPlugin):
     def __init__(self, display_period=5):
         super(DisplayPlugin, self).__init__()
         self.last = time.time()

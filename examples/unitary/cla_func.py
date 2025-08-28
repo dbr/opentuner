@@ -3,12 +3,12 @@ from __future__ import print_function
 from builtins import str
 from builtins import range
 from builtins import object
-from past.utils import old_div
+from opentuner.compat import old_div
 import numpy as np
 import math
 
 
-class Op(object):
+class Op:
     def __init__(self):
         self.M = []
         self.name = [];

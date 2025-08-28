@@ -1,7 +1,7 @@
 from opentuner.resultsdb.models import *
 
 
-class DriverBase(object):
+class DriverBase:
     """
     shared base class between MeasurementDriver and SearchDriver
     """

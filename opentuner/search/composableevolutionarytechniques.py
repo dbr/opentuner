@@ -3,8 +3,7 @@ from __future__ import absolute_import
 import time
 from functools import reduce
 
-from future.utils import with_metaclass
-from past.builtins import cmp
+from opentuner.compat import cmp
 
 from opentuner.search.manipulator import Parameter
 from .manipulator import *
@@ -13,7 +12,7 @@ from .technique import register
 from .technique import register_generator
 
 
-class PopulationMember(object):
+class PopulationMember:
     """
     An extendable object representing a population member for ComposableEvolutionaryTechniques.
     Must have the field "config" which is a configuration
@@ -30,7 +29,7 @@ class PopulationMember(object):
         self.timestamp = time.time()
 
 
-class ComposableEvolutionaryTechnique(with_metaclass(abc.ABCMeta, SequentialSearchTechnique)):
+class ComposableEvolutionaryTechnique(SequentialSearchTechnique):
     """
     An abstract base class for a technique that is composable with operators
     """

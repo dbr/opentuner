@@ -17,7 +17,7 @@ from gzip import zlib
 from sqlalchemy.ext.mutable import MutableDict
 
 
-class CompressedPickler(object):
+class CompressedPickler:
     @classmethod
     def dumps(cls, obj, protocol=2):
         s = dumps(obj, protocol)
@@ -36,7 +36,7 @@ class CompressedPickler(object):
         return loads(s)
 
 
-class Base(object):
+class Base:
     @declared_attr
     def __tablename__(cls):
         """convert camel case to underscores"""

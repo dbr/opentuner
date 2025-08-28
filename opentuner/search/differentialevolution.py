@@ -8,7 +8,7 @@ from builtins import map
 from builtins import object
 from builtins import range
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 from .technique import SearchTechnique
 from .technique import register
@@ -17,7 +17,7 @@ log = logging.getLogger(__name__)
 log.setLevel(logging.WARNING)
 
 
-class PopulationMember(object):
+class PopulationMember:
     def __init__(self, config, submitted=True):
         self.config = config
         self.submitted = submitted

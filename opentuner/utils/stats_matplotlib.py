@@ -9,7 +9,7 @@ from builtins import range
 from builtins import str
 from builtins import zip
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 if __name__ == '__main__':
     pass

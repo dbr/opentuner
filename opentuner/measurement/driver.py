@@ -10,7 +10,7 @@ from builtins import zip
 from datetime import datetime
 from multiprocessing.pool import ThreadPool
 
-from past.utils import old_div
+from opentuner.compat import old_div
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm.exc import NoResultFound
 

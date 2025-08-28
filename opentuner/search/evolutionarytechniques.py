@@ -8,7 +8,7 @@ from builtins import map
 from builtins import object
 from builtins import range
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 from opentuner.search import technique
 from .technique import SearchTechnique
@@ -86,7 +86,7 @@ class EvolutionaryTechnique(SearchTechnique):
         return None
 
 
-class GreedySelectionMixin(object):
+class GreedySelectionMixin:
     """
     EvolutionaryTechnique mixin for greedily selecting the best known
     configuration
@@ -101,7 +101,7 @@ class GreedySelectionMixin(object):
             return self.manipulator.random()
 
 
-class NormalMutationMixin(object):
+class NormalMutationMixin:
     """
     Mutate primitive parameters according to normal distribution
     """
@@ -120,7 +120,7 @@ class NormalMutationMixin(object):
             random.choice(param.manipulators(cfg))(cfg)
 
 
-class CrossoverMixin(object):
+class CrossoverMixin:
     def __init__(self, crossover, *pargs, **kwargs):
         super(CrossoverMixin, self).__init__(*pargs, **kwargs)
         self.crossover_op = crossover

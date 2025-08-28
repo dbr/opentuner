@@ -11,7 +11,7 @@ from builtins import range
 from builtins import str
 from collections import deque
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 from .metatechniques import MetaSearchTechnique
 from .technique import register, SearchTechnique, all_techniques, get_random_generator_technique
@@ -19,7 +19,7 @@ from .technique import register, SearchTechnique, all_techniques, get_random_gen
 log = logging.getLogger(__name__)
 
 
-class BanditQueue(object):
+class BanditQueue:
     def __init__(self, keys, C=0.05, window=500, **kwargs):
         """
         C is exploration/exploitation tradeoff

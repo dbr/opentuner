@@ -11,7 +11,7 @@ from builtins import str
 from collections import defaultdict
 from functools import cmp_to_key
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 from .manipulator import Parameter
 from .metatechniques import RecyclingMetaTechnique
@@ -100,7 +100,7 @@ class SimplexTechnique(SequentialSearchTechnique):
         return []
 
 
-class RandomInitialMixin(object):
+class RandomInitialMixin:
     """
     start with random initial simplex
     """
@@ -115,7 +115,7 @@ class RandomInitialMixin(object):
                          if p.is_primitive()]
 
 
-class RightInitialMixin(object):
+class RightInitialMixin:
     """
     start with random initial right triangle like simplex
     """
@@ -141,7 +141,7 @@ class RightInitialMixin(object):
         return simplex
 
 
-class RegularInitialMixin(object):
+class RegularInitialMixin:
     """
     start with random initial regular simplex (all edges equal length)
     """

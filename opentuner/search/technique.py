@@ -13,8 +13,6 @@ from builtins import str
 from datetime import datetime
 from importlib import import_module
 
-from future.utils import with_metaclass
-
 from opentuner.resultsdb.models import *
 from .plugin import SearchPlugin
 
@@ -30,7 +28,7 @@ argparser.add_argument('--generate-bandit-technique', '-gbt', action='store_true
                        help="randomly generate a bandit to use")
 
 
-class SearchTechniqueBase(with_metaclass(abc.ABCMeta, object)):
+class SearchTechniqueBase(abc.ABC):
     """
     abstract base class for search techniques, with minimal interface
     """

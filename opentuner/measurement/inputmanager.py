@@ -1,12 +1,10 @@
 import abc
 
-from future.utils import with_metaclass
-
 import opentuner
 from opentuner.resultsdb.models import *
 
 
-class InputManager(with_metaclass(abc.ABCMeta, object)):
+class InputManager(abc.ABC):
     """
     abstract base class for compile and measurement
     """

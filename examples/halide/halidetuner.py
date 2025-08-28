@@ -15,10 +15,8 @@
 #
 
 from __future__ import print_function
-from future import standard_library
 from functools import reduce
 
-standard_library.install_aliases()
 from builtins import input
 from builtins import range
 from builtins import object
@@ -485,7 +483,7 @@ class HalideTuner(opentuner.measurement.MeasurementInterface):
     '''.format(self.args.settings_file)))
 
 
-class ComputeAtStoreAtParser(object):
+class ComputeAtStoreAtParser:
     """
     A recursive descent parser to force proper loop nesting, and enforce post
     dominator scheduling constraints

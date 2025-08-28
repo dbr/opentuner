@@ -12,7 +12,7 @@ import tempfile
 from builtins import range
 from pprint import pprint
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 import opentuner
 from opentuner.search.manipulator import (ConfigurationManipulator,

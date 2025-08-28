@@ -5,8 +5,8 @@ import logging
 from builtins import map
 
 from future.utils import with_metaclass
-from past.builtins import cmp
-from past.utils import old_div
+from opentuner.compat import cmp
+from opentuner.compat import old_div
 from sqlalchemy import text
 
 import opentuner
@@ -15,7 +15,7 @@ from opentuner.resultsdb.models import *
 log = logging.getLogger(__name__)
 
 
-class SearchObjective(with_metaclass(abc.ABCMeta, object)):
+class SearchObjective(abc.ABC):
     """
     delegates the comparison of results and configurations
     """

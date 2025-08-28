@@ -92,7 +92,7 @@ class GlobalEvolutionaryTechnique(SearchTechnique):
         return None
 
 
-class GreedySelectionMixin(object):
+class GreedySelectionMixin:
     """
     EvolutionaryTechnique mixin for greedily selecting the best known
     configuration
@@ -107,7 +107,7 @@ class GreedySelectionMixin(object):
             return self.manipulator.random()
 
 
-class NormalMutationMixin(object):
+class NormalMutationMixin:
     """
     Mutate primitive parameters according to normal distribution
     """

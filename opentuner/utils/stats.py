@@ -11,7 +11,7 @@ from builtins import zip
 from functools import reduce
 from itertools import chain
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 if __name__ == '__main__':
     pass
@@ -122,7 +122,7 @@ def run_dir(base, tr):
                         tr.program_version.version[:16])
 
 
-class StatsMain(object):
+class StatsMain:
     def __init__(self, args):
         self.args = args
         path = args.stats_input

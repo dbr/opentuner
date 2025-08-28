@@ -11,7 +11,7 @@ from __future__ import print_function
 
 from builtins import str
 from builtins import range
-from past.utils import old_div
+from opentuner.compat import old_div
 from builtins import object
 import argparse
 import base64
@@ -157,7 +157,7 @@ def run_movie(fm2, args):
     return (wl, x_pos, framecount)
 
 
-class Representation(with_metaclass(abc.ABCMeta, object)):
+class Representation(abc.ABC):
     """Interface for pluggable tuning representations."""
 
     @abc.abstractmethod
@@ -270,7 +270,7 @@ class AlphabetRepresentation(Representation):
         return left, right, down, running, jumping
 
 
-class FitnessFunction(with_metaclass(abc.ABCMeta, object)):
+class FitnessFunction(abc.ABC):
     """Interface for pluggable fitness functions."""
 
     @abc.abstractmethod

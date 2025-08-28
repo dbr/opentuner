@@ -5,7 +5,7 @@ from builtins import str
 from builtins import zip
 from collections import deque, defaultdict
 
-from past.builtins import cmp
+from opentuner.compat import cmp
 
 from .technique import SearchTechniqueBase
 

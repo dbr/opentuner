@@ -20,8 +20,7 @@ from builtins import str
 from functools import reduce
 
 import numpy
-from future.utils import with_metaclass
-from past.utils import old_div
+from opentuner.compat import old_div
 
 log = logging.getLogger(__name__)
 argparser = argparse.ArgumentParser(add_help=False)
@@ -29,7 +28,7 @@ argparser.add_argument('--list-params', '-lp',
                        help='list available parameter classes')
 
 
-class ConfigurationManipulatorBase(with_metaclass(abc.ABCMeta, object)):
+class ConfigurationManipulatorBase(abc.ABC):
     """
     abstract interface for objects used by search techniques to mutate
     configurations
@@ -272,7 +271,7 @@ class ConfigurationManipulator(ConfigurationManipulatorBase):
             getattr(param, sv_map[pname])(cfg, *args[pname], **kwargs[pname])
 
 
-class Parameter(with_metaclass(abc.ABCMeta, object)):
+class Parameter(abc.ABC):
     """
     abstract base class for parameters in a ConfigurationManipulator
     """
@@ -443,7 +442,7 @@ class Parameter(with_metaclass(abc.ABCMeta, object)):
                 break
 
 
-class PrimitiveParameter(with_metaclass(abc.ABCMeta, Parameter)):
+class PrimitiveParameter(Parameter):
     """
     An abstract interface implemented by parameters that represent a single
     dimension in a cartesian space in a legal range
@@ -1739,7 +1738,7 @@ class FloatArray(Array):
 
 ##################
 
-class ManipulatorProxy(object):
+class ManipulatorProxy:
     """
     wrapper around configuration manipulator and config pair
     """
@@ -1756,7 +1755,7 @@ class ManipulatorProxy(object):
         return ParameterProxy(self.params[k], self.cfg)
 
 
-class ParameterProxy(object):
+class ParameterProxy:
     """
     wrapper aint parameter and config pair, adds config
     as first argument to all method calls to parameter

@@ -245,7 +245,7 @@ class SearchDriver(DriverBase):
         """
         plugins = self.plugins
 
-        class PluginProxy(object):
+        class PluginProxy:
             def __getattr__(self, method_name):
                 def plugin_method_proxy(*args, **kwargs):
                     rv = []

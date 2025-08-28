@@ -5,7 +5,7 @@ import random
 from builtins import range
 from functools import cmp_to_key
 
-from past.utils import old_div
+from opentuner.compat import old_div
 
 from opentuner.search import technique
 

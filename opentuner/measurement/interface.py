@@ -11,8 +11,6 @@ import time
 from builtins import range
 from multiprocessing.pool import ThreadPool
 
-from future.utils import with_metaclass
-
 try:
     import resource
 except ImportError:
@@ -37,7 +35,7 @@ argparser.add_argument('--parallel-compile', action='store_true',
 the_io_thread_pool = None
 
 
-class MeasurementInterface(with_metaclass(abc.ABCMeta, object)):
+class MeasurementInterface(abc.ABC):
     """
     abstract base class for compile and measurement
     """

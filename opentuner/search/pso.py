@@ -45,7 +45,7 @@ class PSO(technique.SequentialSearchTechnique):
                     particle.best = particle.position
 
 
-class HybridParticle(object):
+class HybridParticle:
     def __init__(self, m, crossover_choice, omega=0.5, phi_l=0.5, phi_g=0.5):
 
         """
